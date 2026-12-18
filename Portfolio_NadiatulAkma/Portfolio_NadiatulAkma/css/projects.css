@@ -1,0 +1,1427 @@
+/* =====================================
+   PROJECTS PAGE
+===================================== */
+
+.projects-page {
+    max-width: 1440px;
+    margin: auto;
+    padding: 75px 8.3vw 100px;
+}
+
+
+/* =====================================
+   INTRO
+===================================== */
+
+.projects-intro {
+    max-width: 750px;
+    margin-bottom: 65px;
+}
+
+.projects-title {
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: .95;
+    letter-spacing: -6px;
+    font-weight: 800;
+    margin: 25px 0;
+}
+
+.projects-title em,
+.projects-ending em {
+    color: #a66a73;
+    font-style: normal;
+}
+
+.projects-description {
+    max-width: 530px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #aaa99e;
+}
+
+
+/* =====================================
+   PROJECT FILTERS
+===================================== */
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    padding: 11px 17px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: transparent;
+    color: #c6c5ba;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #68734e;
+    border-color: #68734e;
+    color: #fff;
+}
+
+
+/* =====================================
+   PROJECT GRID
+===================================== */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 55px 30px;
+}
+
+.project-card {
+    min-width: 0;
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.project-card.hidden,
+.project-card[hidden],
+.graphic-category[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   PROJECT IMAGE
+===================================== */
+
+.project-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.35 / 1;
+    overflow: hidden;
+    background: #333a2c;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.06);
+}
+
+.project-number {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    color: white;
+    background: rgba(0,0,0,.55);
+    padding: 8px 11px;
+    font: 10px 'DM Mono', monospace;
+}
+
+.project-open {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #68734e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.project-open:hover {
+    background: #713d48;
+    transform: rotate(45deg);
+}
+
+
+/* =====================================
+   PROJECT DETAILS
+===================================== */
+
+.project-info {
+    padding-top: 19px;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #aab394;
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.project-info h2 {
+    font-size: clamp(19px, 2.5vw, 26px);
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: #aaa99e;
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 480px;
+}
+
+.project-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.project-tools span {
+    border: 1px solid rgba(255,255,255,.16);
+    padding: 7px 10px;
+    color: #c6c5ba;
+    font: 9px 'DM Mono', monospace;
+}
+
+
+/* =====================================
+   ENDING SECTION
+===================================== */
+
+.projects-ending {
+    margin-top: 120px;
+    padding: 65px 0;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.projects-ending h2 {
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin: 20px 0;
+}
+
+.projects-ending p {
+    color: #aaa99e;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   ORIGINAL & NEW PROJECT POPUP MODALS
+===================================== */
+
+.portfolio-modal,
+.image-modal,
+.graphic-modal,
+.graphic-image-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 1050px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #20291e;
+    color: #f0ede5;
+    border: 1px solid #68734e;
+    padding: 40px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.5);
+}
+
+
+/* HIDE CLOSED MODALS */
+
+.portfolio-modal:not([open]),
+.image-modal:not([open]),
+.graphic-modal:not([open]),
+.graphic-image-modal:not([open]) {
+    display: none;
+}
+
+
+/* MODAL BACKDROP */
+
+.portfolio-modal::backdrop,
+.image-modal::backdrop,
+.graphic-modal::backdrop,
+.graphic-image-modal::backdrop {
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(7px);
+}
+
+
+/* DISABLE PAGE SCROLL */
+
+body.modal-open,
+body.graphic-modal-open {
+    overflow: hidden;
+}
+
+
+/* POPUP ANIMATION */
+
+.portfolio-modal[open],
+.image-modal[open],
+.graphic-modal[open],
+.graphic-image-modal[open] {
+    animation: popupIn .35s ease;
+}
+
+@keyframes popupIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =====================================
+   POPUP CLOSE BUTTON
+===================================== */
+
+.modal-close,
+.graphic-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.2);
+    background: #303b2b;
+    color: #f0ede5;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 10;
+    transition: .3s ease;
+}
+
+.modal-close:hover,
+.graphic-close:hover {
+    background: #713d48;
+}
+
+
+/* =====================================
+   ORIGINAL POPUP HEADER
+===================================== */
+
+.modal-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aab394;
+    margin-bottom: 15px;
+    padding-right: 45px;
+}
+
+.modal-title {
+    font-size: clamp(30px, 5vw, 60px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.modal-title em {
+    color: #a66a73;
+    font-style: normal;
+}
+
+.modal-description {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #aaa99e;
+    margin-bottom: 30px;
+}
+
+
+/* =====================================
+   ORIGINAL GRAPHIC DESIGN GALLERY
+   RETAINED FOR COMPATIBILITY
+===================================== */
+
+.design-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.design-item {
+    min-width: 0;
+    padding: 0;
+    font-family: inherit;
+    background: #303b2b;
+    border: 1px solid rgba(255,255,255,.12);
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    color: #f0ede5;
+    transition: .3s ease;
+}
+
+.design-item:hover {
+    border-color: #a66a73;
+    transform: translateY(-5px);
+}
+
+.design-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #333a2c;
+}
+
+.design-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform .5s ease;
+}
+
+.design-item:hover img {
+    transform: scale(1.05);
+}
+
+.design-info {
+    padding: 16px;
+}
+
+.design-info h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.design-info p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #aab394;
+}
+
+
+/* =====================================
+   RESEARCH PAPER GALLERY
+===================================== */
+
+.research-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+}
+
+.research-item {
+    min-width: 0;
+    background: #303b2b;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.research-icon {
+    font-size: 30px;
+    color: #aab394;
+    margin-bottom: 15px;
+}
+
+.research-item h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.research-item p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #aaa99e;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   PDF PREVIEW
+===================================== */
+
+.pdf-preview {
+    display: block;
+    width: 100%;
+    height: 450px;
+    border: none;
+    background: #f0ede5;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   PDF BUTTONS
+===================================== */
+
+.research-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pdf-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #68734e;
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.pdf-button:hover {
+    background: #713d48;
+}
+
+
+/* =====================================
+   ORIGINAL FULL IMAGE PREVIEW
+===================================== */
+
+.image-modal {
+    max-width: 950px;
+    padding: 55px 20px 20px;
+    text-align: center;
+}
+
+.image-modal img {
+    display: block;
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    margin: auto;
+}
+
+#previewTitle {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #f0ede5;
+}
+
+
+/* =====================================
+   CLICKABLE PROJECT CARDS
+===================================== */
+
+.project-card[data-category="design"],
+.project-card[data-category="research"] {
+    cursor: pointer;
+}
+
+
+/* =====================================
+   NEW GRAPHIC DESIGN PORTFOLIO
+===================================== */
+
+
+/* VIEW PORTFOLIO BUTTON */
+
+.graphic-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 13px 20px;
+    background: transparent;
+    border: 1px solid #68734e;
+    color: #f0ede5;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.graphic-view-btn:hover {
+    background: #68734e;
+    border-color: #68734e;
+    color: #fff;
+}
+
+.graphic-view-btn i {
+    transition: transform .3s ease;
+}
+
+.graphic-view-btn:hover i {
+    transform: translate(3px, -3px);
+}
+
+
+/* =====================================
+   GRAPHIC DESIGN MODAL
+===================================== */
+
+.graphic-modal {
+    width: 92%;
+    max-width: 1250px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 45px;
+}
+
+.graphic-close {
+    font-size: 20px;
+}
+
+
+/* =====================================
+   GRAPHIC DESIGN HEADER
+===================================== */
+
+.graphic-header {
+    position: relative;
+    padding: 20px 0 35px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.graphic-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #aab394;
+    margin-bottom: 20px;
+    padding-right: 45px;
+}
+
+.graphic-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(35px, 6vw, 75px);
+    font-weight: 800;
+    line-height: .98;
+    letter-spacing: -4px;
+    color: #f0ede5;
+    margin: 0 0 25px;
+}
+
+.graphic-header h2 em {
+    color: #a66a73;
+    font-style: normal;
+}
+
+.graphic-description {
+    max-width: 650px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #aaa99e;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   PORTFOLIO SUMMARY
+===================================== */
+
+.graphic-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.graphic-summary span {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 15px;
+    border: 1px solid rgba(255,255,255,.15);
+    color: #aab394;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   GRAPHIC DESIGN CATEGORY FILTERS
+===================================== */
+
+.graphic-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 25px 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.graphic-filter {
+    padding: 12px 18px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: transparent;
+    color: #c6c5ba;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.graphic-filter:hover {
+    background: #303b2b;
+    border-color: #68734e;
+    color: #f0ede5;
+}
+
+.graphic-filter.active {
+    background: #68734e;
+    border-color: #68734e;
+    color: #fff;
+}
+
+
+/* =====================================
+   GRAPHIC DESIGN CATEGORY SECTION
+===================================== */
+
+.graphic-category {
+    padding: 40px 0 45px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.graphic-category-heading {
+    margin-bottom: 28px;
+}
+
+.graphic-category-heading span {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aab394;
+    margin-bottom: 12px;
+}
+
+.graphic-category-heading h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    color: #f0ede5;
+    margin-bottom: 12px;
+}
+
+.graphic-category-heading p {
+    max-width: 650px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #aaa99e;
+}
+
+
+/* =====================================
+   GRAPHIC DESIGN GALLERY GRID
+===================================== */
+
+.graphic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.graphic-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #303b2b;
+    border: 1px solid rgba(255,255,255,.12);
+    overflow: hidden;
+    color: #f0ede5;
+    transition: .3s ease;
+}
+
+.graphic-item:hover {
+    border-color: #a66a73;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+}
+
+
+/* =====================================
+   GRAPHIC DESIGN IMAGE
+===================================== */
+
+.graphic-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #171e16;
+    cursor: zoom-in;
+}
+
+.graphic-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .5s ease;
+}
+
+.graphic-item:hover .graphic-image img {
+    transform: scale(1.03);
+}
+
+
+/* ARTWORK HOVER LABEL */
+
+.graphic-image::after {
+    content: "VIEW ARTWORK ↗";
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 12px;
+    background: rgba(32,41,30,.92);
+    border: 1px solid #68734e;
+    color: #f0ede5;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(5px);
+    pointer-events: none;
+    transition: .3s ease;
+}
+
+.graphic-image:hover::after,
+.graphic-image:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================
+   ARTWORK CATEGORY IMAGE SIZES
+===================================== */
+
+/* POSTER */
+
+[data-design-category="poster"] .graphic-image {
+    aspect-ratio: 1 / 1;
+}
+
+
+/* LOGO */
+
+[data-design-category="logo"] .graphic-image {
+    aspect-ratio: 1 / 1;
+}
+
+
+/* MOCKUP */
+
+[data-design-category="mockup"] .graphic-image {
+    aspect-ratio: 4 / 3;
+}
+
+
+/* APPAREL */
+
+[data-design-category="apparel"] .graphic-image {
+    aspect-ratio: 4 / 3;
+}
+
+
+/* STICKER */
+
+[data-design-category="sticker"] .graphic-image {
+    aspect-ratio: 1 / 1;
+}
+
+
+/* OTHER DESIGNS */
+
+[data-design-category="others"] .graphic-image {
+    aspect-ratio: 1 / 1;
+}
+
+
+/* =====================================
+   GRAPHIC DESIGN ARTWORK INFORMATION
+===================================== */
+
+.graphic-caption {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.graphic-caption span {
+    display: block;
+    color: #aab394;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.graphic-caption h4 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.4px;
+    line-height: 1.4;
+    color: #f0ede5;
+    margin: 0 0 10px;
+}
+
+.graphic-caption p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #aaa99e;
+    margin: 0;
+}
+
+
+/* =====================================
+   GRAPHIC DESIGN PORTFOLIO FOOTER
+===================================== */
+
+.graphic-footer {
+    text-align: center;
+    padding: 50px 0 20px;
+}
+
+.graphic-footer span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #aab394;
+}
+
+.graphic-footer h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(23px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: #f0ede5;
+    margin: 20px 0;
+}
+
+.graphic-footer a {
+    display: inline-block;
+    color: #f0ede5;
+    border-bottom: 1px solid #68734e;
+    padding-bottom: 7px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.graphic-footer a:hover {
+    color: #a66a73;
+    border-color: #a66a73;
+}
+
+
+/* =====================================
+   NEW FULL IMAGE PREVIEW
+===================================== */
+
+.graphic-image-modal {
+    width: 90%;
+    max-width: 1050px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 60px 30px 25px;
+    text-align: center;
+}
+
+#graphicPreviewImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    max-height: 65dvh;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+}
+
+.graphic-preview-info {
+    padding: 25px 0;
+}
+
+#graphicPreviewTitle {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #f0ede5;
+    margin: 0 0 12px;
+}
+
+#graphicPreviewDescription {
+    max-width: 650px;
+    margin: auto;
+    color: #aaa99e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   PREVIOUS & NEXT IMAGE BUTTONS
+===================================== */
+
+.graphic-preview-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.graphic-preview-navigation button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: transparent;
+    border: 1px solid #68734e;
+    color: #f0ede5;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.graphic-preview-navigation button:hover {
+    background: #68734e;
+    color: #fff;
+}
+
+#graphicImageCounter {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #aab394;
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   KEYBOARD FOCUS
+===================================== */
+
+.filter-btn:focus-visible,
+.project-open:focus-visible,
+.modal-close:focus-visible,
+.design-item:focus-visible,
+.pdf-button:focus-visible,
+.graphic-view-btn:focus-visible,
+.graphic-close:focus-visible,
+.graphic-filter:focus-visible,
+.graphic-preview-navigation button:focus-visible {
+    outline: 2px solid #a66a73;
+    outline-offset: 4px;
+}
+
+.graphic-image:focus-visible {
+    outline: 2px solid #a66a73;
+    outline-offset: -3px;
+}
+
+
+/* =====================================
+   POPUP SCROLLBAR
+===================================== */
+
+.portfolio-modal::-webkit-scrollbar,
+.image-modal::-webkit-scrollbar,
+.graphic-modal::-webkit-scrollbar,
+.graphic-image-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.portfolio-modal::-webkit-scrollbar-track,
+.image-modal::-webkit-scrollbar-track,
+.graphic-modal::-webkit-scrollbar-track,
+.graphic-image-modal::-webkit-scrollbar-track {
+    background: #20291e;
+}
+
+.portfolio-modal::-webkit-scrollbar-thumb,
+.image-modal::-webkit-scrollbar-thumb,
+.graphic-modal::-webkit-scrollbar-thumb,
+.graphic-image-modal::-webkit-scrollbar-thumb {
+    background: #68734e;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .graphic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .graphic-modal {
+        padding: 40px 30px;
+    }
+
+    .graphic-header h2 {
+        letter-spacing: -3px;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 750px) {
+
+    /* ORIGINAL PROJECT PAGE */
+
+    .projects-page {
+        padding: 55px 6vw 75px;
+    }
+
+    .projects-title {
+        letter-spacing: -3px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .projects-ending {
+        margin-top: 75px;
+    }
+
+
+    /* ORIGINAL POPUP LAYOUT */
+
+    .portfolio-modal {
+        padding: 55px 20px 25px;
+        width: 94%;
+    }
+
+    .image-modal {
+        width: 94%;
+        padding: 55px 15px 20px;
+    }
+
+    .modal-title {
+        font-size: 35px;
+        letter-spacing: -1px;
+    }
+
+
+    /* ORIGINAL DESIGN GALLERY */
+
+    .design-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .design-info {
+        padding: 12px;
+    }
+
+
+    /* RESEARCH GALLERY */
+
+    .research-item {
+        padding: 16px;
+    }
+
+    .research-item h3 {
+        font-size: 18px;
+    }
+
+    .pdf-preview {
+        height: 350px;
+    }
+
+
+    /* NEW GRAPHIC DESIGN MODAL */
+
+    .graphic-modal,
+    .graphic-image-modal {
+        width: 94%;
+        max-height: 94vh;
+        max-height: 94dvh;
+        padding: 55px 20px 25px;
+    }
+
+    .graphic-header {
+        padding-top: 5px;
+    }
+
+    .graphic-header h2 {
+        font-size: clamp(30px, 7vw, 45px);
+        letter-spacing: -2px;
+    }
+
+    .graphic-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .graphic-description {
+        font-size: 12px;
+    }
+
+    .graphic-summary {
+        gap: 8px;
+    }
+
+    .graphic-summary span {
+        padding: 8px 10px;
+        font-size: 9px;
+    }
+
+
+    /* GRAPHIC DESIGN FILTERS */
+
+    .graphic-filters {
+        gap: 8px;
+        padding: 20px 0;
+    }
+
+    .graphic-filter {
+        padding: 10px 13px;
+        font-size: 9px;
+    }
+
+
+    /* GRAPHIC DESIGN GRID */
+
+    .graphic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .graphic-caption {
+        padding: 14px;
+    }
+
+    .graphic-caption h4 {
+        font-size: 15px;
+    }
+
+    .graphic-caption p {
+        font-size: 11px;
+    }
+
+    .graphic-caption span {
+        font-size: 8px;
+    }
+
+
+    /* CLOSE BUTTON */
+
+    .graphic-close {
+        width: 35px;
+        height: 35px;
+        top: 12px;
+        right: 12px;
+        font-size: 17px;
+    }
+
+
+    /* ARTWORK PREVIEW */
+
+    .graphic-image::after {
+        opacity: 1;
+        transform: none;
+        font-size: 8px;
+        padding: 7px 9px;
+        bottom: 8px;
+        right: 8px;
+    }
+
+    #graphicPreviewImage {
+        max-height: 55vh;
+        max-height: 55dvh;
+    }
+
+    .graphic-preview-navigation button {
+        padding: 10px 12px;
+        font-size: 9px;
+        gap: 7px;
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE SCREEN
+===================================== */
+
+@media (max-width: 480px) {
+
+    .graphic-modal,
+    .graphic-image-modal {
+        width: 95%;
+        padding: 50px 16px 20px;
+    }
+
+    .graphic-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .graphic-header h2 {
+        font-size: 32px;
+        letter-spacing: -1.5px;
+    }
+
+    .graphic-category {
+        padding: 30px 0;
+    }
+
+    .graphic-category-heading h3 {
+        font-size: 26px;
+    }
+
+    .graphic-caption {
+        padding: 18px;
+    }
+
+    .graphic-caption h4 {
+        font-size: 17px;
+    }
+
+    .graphic-caption p {
+        font-size: 12px;
+    }
+
+    .graphic-preview-navigation {
+        gap: 6px;
+    }
+
+    .graphic-preview-navigation button {
+        font-size: 8px;
+        padding: 10px 8px;
+        letter-spacing: 0;
+    }
+
+    #graphicImageCounter {
+        font-size: 10px;
+    }
+
+    .graphic-footer h3 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =====================================
+   ORIGINAL SMALL MOBILE SCREEN
+===================================== */
+
+@media (max-width: 400px) {
+
+    .design-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-title {
+        font-size: 28px;
+    }
+
+    .research-actions {
+        flex-direction: column;
+    }
+
+    .pdf-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pdf-preview {
+        height: 300px;
+    }
+
+}
+
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portfolio-modal[open],
+    .image-modal[open],
+    .graphic-modal[open],
+    .graphic-image-modal[open] {
+        animation: none;
+    }
+
+    .project-image img,
+    .project-card,
+    .project-open,
+    .filter-btn,
+    .design-item,
+    .design-image img,
+    .modal-close,
+    .pdf-button,
+    .graphic-item,
+    .graphic-image img,
+    .graphic-image::after,
+    .graphic-close,
+    .graphic-filter,
+    .graphic-view-btn,
+    .graphic-view-btn i,
+    .graphic-footer a,
+    .graphic-preview-navigation button {
+        transition: none;
+    }
+
+    .design-item:hover,
+    .design-item:hover img,
+    .project-card:hover .project-image img,
+    .project-open:hover,
+    .graphic-item:hover,
+    .graphic-item:hover .graphic-image img,
+    .graphic-view-btn:hover i {
+        transform: none;
+    }
+
+}

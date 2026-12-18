@@ -1,0 +1,445 @@
+
+/* =========================================
+   ABOUT PAGE DESIGN
+   Olive Green + Maroon Theme
+========================================= */
+
+/* ABOUT LAYOUT */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 70px;
+    align-items: center;
+    margin-top: 55px;
+}
+
+
+/* PROFILE IMAGE CONTAINER */
+
+.about-art {
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    padding: 12px;
+    background: #713d48;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+
+/* IMAGE WRAPPER */
+
+.about-photo-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #303d2b;
+}
+
+
+/* PROFILE IMAGE */
+
+.about-profile-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform 0.7s ease;
+}
+
+
+/* IMAGE HOVER */
+
+.about-photo-wrapper:hover .about-profile-img {
+    transform: scale(1.06);
+}
+
+
+/* IMAGE CAPTION */
+
+.about-photo-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.85),
+        transparent
+    );
+
+    color: white;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* ABOUT TEXT */
+
+.about-copy {
+    max-width: 550px;
+}
+
+.about-small-heading {
+    font-family: 'DM Mono', monospace;
+    color: #aab394;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.about-copy h2 {
+    font-size: clamp(22px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 25px;
+    color: #f0ede5;
+}
+
+.about-copy p {
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    color: #c2c5b9;
+}
+
+.about-copy h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 30px 0 15px;
+    color: #aab394;
+}
+
+
+/* CONTACT LINK */
+
+.about-copy .text-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #a66a73;
+    color: #f0ede5;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.about-copy .text-link:hover {
+    color: #a66a73;
+}
+
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 900px) {
+
+    .about-layout {
+        gap: 35px;
+    }
+
+}
+
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 700px) {
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-top: 35px;
+    }
+
+    .about-art {
+        max-width: 100%;
+    }
+
+    .about-photo-wrapper {
+        aspect-ratio: 4 / 5;
+    }
+
+    .about-copy {
+        max-width: 100%;
+    }
+
+    .about-copy h2 {
+        font-size: 25px;
+    }
+
+}
+
+/* =====================================
+   LEADERSHIP & EXPERIENCE SECTION
+===================================== */
+
+.experience-section {
+    margin-top: 110px;
+    padding-top: 65px;
+    border-top: 1px solid #68734e;
+    scroll-margin-top: 100px;
+}
+
+.experience-header {
+    margin-bottom: 55px;
+}
+
+.experience-header .section-heading {
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+.experience-header .section-heading em {
+    color: #a66a73;
+}
+
+.experience-description {
+    max-width: 620px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #aaa99e;
+}
+
+
+/* =====================================
+   EXPERIENCE TIMELINE
+===================================== */
+
+.experience-timeline {
+    width: 100%;
+}
+
+.experience-item {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) 45px;
+    gap: 30px;
+    align-items: start;
+    padding: 40px 15px;
+    border-top: 1px solid rgba(104, 115, 78, .65);
+    transition: background .3s ease;
+}
+
+.experience-item:last-child {
+    border-bottom: 1px solid rgba(104, 115, 78, .65);
+}
+
+.experience-item:hover {
+    background: rgba(104, 115, 78, .08);
+}
+
+.experience-number {
+    font-family: "DM Mono", monospace;
+    font-size: 14px;
+    color: #a2ad89;
+    padding-top: 4px;
+}
+
+.experience-content {
+    min-width: 0;
+}
+
+.experience-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #a2ad89;
+}
+
+.experience-content h3 {
+    font-size: clamp(23px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #f0ede5;
+    margin-bottom: 12px;
+}
+
+.experience-content h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #a66a73;
+    margin-bottom: 18px;
+}
+
+.experience-content p {
+    max-width: 700px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #aaa99e;
+}
+
+
+/* =====================================
+   EXPERIENCE SKILL TAGS
+===================================== */
+
+.experience-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.experience-tags span {
+    padding: 7px 12px;
+    border: 1px solid #68734e;
+    color: #a2ad89;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    transition: background .3s ease,
+                color .3s ease;
+}
+
+.experience-tags span:hover {
+    background: #68734e;
+    color: #f0ede5;
+}
+
+
+/* =====================================
+   EXPERIENCE ARROW
+===================================== */
+
+.experience-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #68734e;
+    color: #a2ad89;
+    font-size: 20px;
+    transition: transform .3s ease,
+                background .3s ease,
+                color .3s ease;
+}
+
+.experience-item:hover .experience-arrow {
+    transform: rotate(12deg);
+    background: #68734e;
+    color: #f0ede5;
+}
+
+
+/* =====================================
+   PERSONAL GROWTH ENDING
+===================================== */
+
+.experience-ending {
+    margin-top: 100px;
+    padding: 65px 25px;
+    text-align: center;
+    background: rgba(104, 115, 78, .08);
+    border: 1px solid rgba(104, 115, 78, .4);
+}
+
+.experience-ending h2 {
+    margin: 20px 0;
+    font-size: clamp(35px, 6vw, 75px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: #f0ede5;
+}
+
+.experience-ending h2 em {
+    color: #a66a73;
+}
+
+.experience-ending p:not(.eyebrow) {
+    max-width: 550px;
+    margin: 0 auto 30px;
+    color: #aaa99e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.experience-ending .text-link {
+    display: inline-flex;
+}
+
+
+/* =====================================
+   RESPONSIVE EXPERIENCE SECTION
+===================================== */
+
+@media (max-width: 768px) {
+
+    .experience-section {
+        margin-top: 70px;
+        padding-top: 40px;
+    }
+
+    .experience-header {
+        margin-bottom: 35px;
+    }
+
+    .experience-item {
+        grid-template-columns: 30px minmax(0, 1fr);
+        gap: 15px;
+        padding: 30px 5px;
+    }
+
+    .experience-arrow {
+        display: none;
+    }
+
+    .experience-meta {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .experience-content h3 {
+        font-size: 25px;
+    }
+
+    .experience-ending {
+        margin-top: 60px;
+        padding: 45px 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .experience-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .experience-meta {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .experience-tags span {
+        font-size: 9px;
+        padding: 6px 9px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .experience-item,
+    .experience-arrow,
+    .experience-tags span {
+        transition: none;
+    }
+
+}

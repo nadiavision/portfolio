@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueryShield® — SQLi Protection for Small Malaysian Tuition Centres</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060b0f',
+            slateDark: '#0b141a',
+            cardSurface: '#0f1c24',
+            cardHover: '#132530',
+            tealBorder: '#1e3a4a',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Cybersecurity Theme Styling */
+    body {
+      background-color: #060b0f;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 100%, rgba(34, 197, 94, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(30, 58, 74, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 58, 74, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .glass-card {
+      background: rgba(15, 28, 36, 0.92);
+      border: 1px solid #1e3a4a;
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.18);
+    }
+
+    .glow-emerald {
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.22);
+    }
+
+    .tab-active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.1));
+      border-color: #06b6d4;
+      color: #ffffff;
+    }
+
+    .row-selected {
+      background: rgba(6, 182, 212, 0.14) !important;
+      border-left: 3px solid #06b6d4;
+    }
+
+    /* Smooth pulse for live status dot */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .animate-dot {
+      animation: pulseDot 2s infinite;
+    }
+
+    /* Slide-in toast animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: toastIn 0.25s ease-out forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b141a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a4a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ==================== PERSISTENT HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-[#081016]/95 backdrop-blur-md border-b border-tealBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <!-- Brand / Logo -->
+      <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/40 flex items-center justify-center glow-cyan shrink-0">
+            <!-- Shield SVG -->
+            <svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" class="text-emerald-400" stroke="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-lg font-extrabold tracking-tight text-white">QueryShield<span class="text-cyan-400 text-xs align-top">®</span></span>
+              <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">WAF + Remediation</span>
+            </div>
+            <p class="text-xs text-slate-400">SQLi Protection for Small Malaysian Tuition Centres</p>
+          </div>
+        </div>
+
+        <!-- Mobile Mode Pill -->
+        <button onclick="toggleProtectionMode()" class="lg:hidden mode-pill-btn flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">
+          <span class="mode-dot w-2 h-2 rounded-full animate-dot"></span>
+          <span class="mode-pill-text">Mode: Detect-only</span>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 bg-slateDark p-1 rounded-xl border border-tealBorder w-full lg:w-auto overflow-x-auto">
+        <button id="nav-tab-1" onclick="switchTab('dashboard')" class="tab-btn tab-active flex-1 lg:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-transparent transition cursor-pointer">
+          1. Admin Dashboard
+        </button>
+        <button id="nav-tab-2" onclick="switchTab('lab')" class="tab-btn flex-1 lg:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white border border-transparent transition cursor-pointer">
+          2. Lab Demo (Before vs After)
+        </button>
+        <button id="nav-tab-3" onclick="switchTab('architecture')" class="tab-btn flex-1 lg:flex-none whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white border border-transparent transition cursor-pointer">
+          3. How It Works &amp; Rules
+        </button>
+      </nav>
+
+      <!-- Desktop Live Mode Pill -->
+      <button onclick="toggleProtectionMode()" title="Click to toggle Detect-only / Blocking mode" class="hidden lg:flex mode-pill-btn items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer shrink-0">
+        <span class="mode-dot w-2.5 h-2.5 rounded-full animate-dot"></span>
+        <span class="mode-pill-text">Mode: Detect-only</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: ADMIN DASHBOARD (Slide 16)                            -->
+    <!-- ============================================================ -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Top KPI Summary Row (4 cards) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1 -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Requests today</span>
+            <span class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p id="kpi-requests" class="text-3xl font-extrabold text-white tracking-tight">1,248</p>
+            <p class="text-xs text-slate-400 mt-1">Inspected by ModSecurity + CRS</p>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Flagged as suspicious</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p id="kpi-flagged" class="text-3xl font-extrabold text-amber-400 tracking-tight">7</p>
+            <p class="text-xs text-slate-400 mt-1">Logged &amp; scored in Python</p>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span id="kpi-blocked-label" class="text-xs font-medium uppercase tracking-wider text-slate-400">Would be blocked</span>
+            <span class="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p id="kpi-blocked" class="text-3xl font-extrabold text-rose-400 tracking-tight">3</p>
+            <p id="kpi-blocked-sub" class="text-xs text-slate-400 mt-1">High-risk SQLi patterns</p>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div id="kpi-mode-card" class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between border-cyan-500/40">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Current mode</span>
+            <span id="kpi-mode-icon" class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </span>
+          </div>
+          <div class="mt-3">
+            <p id="kpi-mode-value" class="text-2xl sm:text-3xl font-extrabold text-cyan-400 tracking-tight">Detect-only</p>
+            <p id="kpi-mode-sub" class="text-xs text-slate-400 mt-1">Safe tuning before blocking</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Recent Alerts Table (6 cols) -->
+        <div class="lg:col-span-6 glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 border-b border-tealBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                Recent alerts
+                <span id="alerts-count-badge" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slateDark border border-tealBorder text-cyan-300">4</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">Click any row to inspect details &amp; remediation</p>
+            </div>
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button onclick="setRiskFilter('All')" data-filter="All" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer">All</button>
+              <button onclick="setRiskFilter('High')" data-filter="High" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slateDark text-slate-400 hover:text-white border border-tealBorder cursor-pointer">High</button>
+              <button onclick="setRiskFilter('Medium')" data-filter="Medium" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slateDark text-slate-400 hover:text-white border border-tealBorder cursor-pointer">Medium</button>
+              <button onclick="setRiskFilter('Low')" data-filter="Low" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slateDark text-slate-400 hover:text-white border border-tealBorder cursor-pointer">Low</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slateDark/80 text-[11px] uppercase tracking-wider text-slate-400 border-b border-tealBorder">
+                  <th class="py-3 px-4 font-semibold">Time</th>
+                  <th class="py-3 px-3 font-semibold">Endpoint</th>
+                  <th class="py-3 px-3 font-semibold">Pattern</th>
+                  <th class="py-3 px-3 font-semibold">Risk</th>
+                  <th class="py-3 px-4 font-semibold text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-table-body" class="divide-y divide-tealBorder/50 text-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Column: Alert Detail & Developer Remediation Assistant (6 cols) -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+          <!-- Header -->
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-tealBorder pb-4">
+            <div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 id="detail-heading" class="text-lg font-bold text-white font-mono">Alert detail: /login</h2>
+                <span id="detail-risk-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">High</span>
+              </div>
+              <p id="detail-score" class="text-xs text-slate-400 mt-1.5 font-mono">Score: 92/100 — Severity: High | Impact: Database Auth | Frequency: 3x</p>
+            </div>
+            <span id="detail-time" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slateDark border border-tealBorder text-slate-300">09:12 MYT</span>
+          </div>
+
+          <!-- Dynamic Mode Notice Banner -->
+          <div id="detail-mode-banner" class="rounded-xl p-3.5 text-xs sm:text-sm flex items-start gap-3 border bg-cyan-500/10 border-cyan-500/30 text-cyan-200">
+            <svg class="w-5 h-5 shrink-0 mt-0.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="detail-mode-text"><strong>Mode: Detect-only</strong> — In blocking mode this request would be stopped.</span>
+          </div>
+
+          <!-- What Happened -->
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">What happened</h3>
+            <p id="detail-what-happened" class="text-sm text-slate-200 leading-relaxed">
+              The login form received input that looks like SQL. In blocking mode this request would be stopped.
+            </p>
+          </div>
+
+          <!-- Masked Security Log (PDPA 2010 Compliant) -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Masked Security Log</h3>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">PDPA 2010 Compliant</span>
+            </div>
+            <div class="bg-[#05090d] border border-tealBorder rounded-xl p-3 font-mono text-xs text-cyan-300 overflow-x-auto leading-relaxed">
+              <code id="detail-masked-log">[09:12:04] ModSecurity CRS-942100 | POST /login | payload="admin' OR '1'='1" | student_name=[MASKED] | parent_phone=[MASKED]</code>
+            </div>
+          </div>
+
+          <!-- Fix (Developer Remediation Assistant) -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                Fix (Developer Remediation Assistant)
+              </h3>
+              <button onclick="copyFixCode()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slateDark hover:bg-cardHover text-cyan-300 border border-tealBorder transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Copy Fix
+              </button>
+            </div>
+            <p id="detail-fix-advice" class="text-sm text-slate-300 mb-2">Use a parameterised query.</p>
+            <pre class="bg-[#05090d] border border-emerald-500/30 rounded-xl p-3.5 font-mono text-xs text-emerald-300 overflow-x-auto leading-relaxed"><code id="detail-fix-code">cursor.execute(
+    "SELECT * FROM students WHERE id = %s",
+    (student_id,)
+)</code></pre>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 border-t border-tealBorder flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btn-toggle-blocking" onclick="toggleProtectionMode()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg transition cursor-pointer">
+                Switch to blocking
+              </button>
+              <button onclick="markSelectedFalsePositive()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slateDark hover:bg-cardHover text-slate-200 border border-tealBorder transition cursor-pointer">
+                Mark as false positive
+              </button>
+            </div>
+            <button onclick="reportWronglyBlocked()" class="text-xs font-medium text-slate-400 hover:text-cyan-300 underline underline-offset-4 transition cursor-pointer">
+              Report wrongly blocked request
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: LAB DEMO — "RUN TWICE" SIMULATOR (Slide 17)           -->
+    <!-- ============================================================ -->
+    <section id="view-lab" class="hidden space-y-6">
+      <!-- Top Control Bar -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-lg font-bold text-white">Lab Demo: "Run Twice" Simulator</h2>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+              Isolated Lab Network | Fictional Data Only
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Send the same harmless test request first with QueryShield OFF, then with QueryShield ON.</p>
+        </div>
+
+        <!-- 3-Way Protection Switch -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-slateDark p-1.5 rounded-xl border border-tealBorder w-full xl:w-auto">
+          <button id="lab-mode-off" onclick="setLabMode('off')" class="lab-mode-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold border border-transparent transition cursor-pointer text-slate-400 hover:text-white">
+            QueryShield OFF (Before)
+          </button>
+          <button id="lab-mode-detect" onclick="setLabMode('detect')" class="lab-mode-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer bg-cyan-500/20 text-cyan-300 border-cyan-500/40">
+            QueryShield ON — Detect-only
+          </button>
+          <button id="lab-mode-block" onclick="setLabMode('block')" class="lab-mode-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold border border-transparent transition cursor-pointer text-slate-400 hover:text-white">
+            QueryShield ON — Blocking
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Interactive Lab -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Side: Fictional Tuition Portal (5 cols) -->
+        <div class="lg:col-span-5 glass-card rounded-2xl overflow-hidden">
+          <!-- Fake Browser Bar -->
+          <div class="bg-slateDark px-4 py-3 border-b border-tealBorder flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
+            </div>
+            <div id="lab-url-bar" class="text-xs font-mono text-slate-400 bg-[#060b0f] px-3 py-1 rounded-md border border-tealBorder/70">
+              https://lab.tuisyen-harapan.my/login
+            </div>
+            <span class="text-[10px] font-mono text-cyan-400">LAB</span>
+          </div>
+
+          <div class="p-5 space-y-5">
+            <div>
+              <h3 class="text-base font-bold text-white">Pusat Tuisyen Harapan — Lab Portal</h3>
+              <p class="text-xs text-slate-400">Fictional practice portal for safe penetration testing demo</p>
+            </div>
+
+            <!-- Sub-tabs: /login vs /students/search -->
+            <div class="grid grid-cols-2 gap-2 bg-slateDark p-1 rounded-xl border border-tealBorder">
+              <button id="portal-tab-login" onclick="switchPortalEndpoint('login')" class="py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer">
+                /login (Staff Login)
+              </button>
+              <button id="portal-tab-search" onclick="switchPortalEndpoint('search')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white border border-transparent cursor-pointer">
+                /students/search
+              </button>
+            </div>
+
+            <!-- Form: /login -->
+            <div id="portal-form-login" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Staff Username</label>
+                <input id="lab-username" type="text" value="cikgu_aminah" class="w-full px-3.5 py-2.5 rounded-xl bg-[#060b0f] border border-tealBorder text-sm font-mono text-white focus:outline-none focus:border-cyan-400" placeholder="Enter username..." />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+                <input id="lab-password" type="password" value="TutorPass2026" class="w-full px-3.5 py-2.5 rounded-xl bg-[#060b0f] border border-tealBorder text-sm font-mono text-white focus:outline-none focus:border-cyan-400" placeholder="••••••••" />
+              </div>
+
+              <!-- Quick-Fill Demo Buttons -->
+              <div class="pt-1">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2">Quick-Fill Demo Buttons:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button onclick="quickFill('normal-login')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-left transition cursor-pointer">
+                    Normal Tutor Login
+                  </button>
+                  <button onclick="quickFill('sqli-login')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-left transition cursor-pointer">
+                    Harmless SQLi Test Pattern
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form: /students/search -->
+            <div id="portal-form-search" class="hidden space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Student Name Query</label>
+                <input id="lab-search-query" type="text" value="Nurul Aina" class="w-full px-3.5 py-2.5 rounded-xl bg-[#060b0f] border border-tealBorder text-sm font-mono text-white focus:outline-none focus:border-cyan-400" placeholder="Search student name..." />
+              </div>
+
+              <!-- Quick-Fill Demo Buttons -->
+              <div class="pt-1">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2">Quick-Fill Demo Buttons:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button onclick="quickFill('normal-search')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-left transition cursor-pointer">
+                    Normal Student Search
+                  </button>
+                  <button onclick="quickFill('sqli-search')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-left transition cursor-pointer">
+                    SQLi Search Test Pattern
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="sendLabTestRequest()" class="w-full py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 shadow-lg transition cursor-pointer">
+              Send Test Request
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Live Inspection Result & Pipeline Trace (7 cols) -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 space-y-5 min-h-[420px] flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-tealBorder pb-3">
+              <h3 class="text-base font-bold text-white">Live Inspection Result &amp; Pipeline Trace</h3>
+              <span id="lab-result-badge" class="text-xs font-mono px-2.5 py-1 rounded-full bg-slateDark border border-tealBorder text-slate-400">Waiting for request</span>
+            </div>
+
+            <!-- Pipeline Step Visualiser -->
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div id="pipe-step-1" class="p-2.5 rounded-xl bg-slateDark border border-tealBorder text-slate-400 transition">
+                <div class="font-bold">1. Request</div>
+                <div class="text-[11px] opacity-80">HTTP Input</div>
+              </div>
+              <div id="pipe-step-2" class="p-2.5 rounded-xl bg-slateDark border border-tealBorder text-slate-400 transition">
+                <div class="font-bold">2. QueryShield</div>
+                <div class="text-[11px] opacity-80">ModSecurity + CRS</div>
+              </div>
+              <div id="pipe-step-3" class="p-2.5 rounded-xl bg-slateDark border border-tealBorder text-slate-400 transition">
+                <div class="font-bold">3. Portal &amp; MySQL</div>
+                <div class="text-[11px] opacity-80">Student Records</div>
+              </div>
+            </div>
+
+            <!-- Dynamic Result Output Container -->
+            <div id="lab-result-box" class="rounded-xl p-5 bg-[#070e14] border border-tealBorder text-sm text-slate-400">
+              <p class="font-medium text-slate-300 mb-1">Ready to test.</p>
+              <p class="text-xs leading-relaxed">Select a protection mode above, pick a Quick-Fill button (such as <strong>Harmless SQLi Test Pattern</strong>), and click <strong>Send Test Request</strong> to compare Before vs After behaviour live.</p>
+            </div>
+          </div>
+
+          <div id="lab-dashboard-cta" class="hidden pt-3 border-t border-tealBorder flex items-center justify-between gap-3">
+            <span class="text-xs text-cyan-300">New alert logged &amp; KPI counters updated in Admin Dashboard.</span>
+            <button onclick="switchTab('dashboard')" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/40 transition cursor-pointer shrink-0">
+              View in Admin Dashboard →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Comparison Strip (Slide 17) -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-tealBorder bg-slateDark/70">
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider">What QueryShield Changes (Before vs After)</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-tealBorder text-slate-400 bg-slateDark/40">
+                <th class="py-3 px-5 font-semibold w-1/5">Area</th>
+                <th class="py-3 px-5 font-semibold w-2/5 text-rose-300">Before: No Protection</th>
+                <th class="py-3 px-5 font-semibold w-2/5 text-emerald-300">After: QueryShield On</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-tealBorder/50">
+              <tr>
+                <td class="py-3 px-5 font-bold text-white">Visibility</td>
+                <td class="py-3 px-5 text-slate-300">Suspicious requests go unnoticed</td>
+                <td class="py-3 px-5 text-emerald-200">Every suspicious request is logged and risk-scored</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-5 font-bold text-white">Response</td>
+                <td class="py-3 px-5 text-slate-300">Staff notice only when records look wrong</td>
+                <td class="py-3 px-5 text-emerald-200">Admin gets an alert with a plain-language fix</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-5 font-bold text-white">Daily use</td>
+                <td class="py-3 px-5 text-slate-300">Records could be changed without anyone knowing</td>
+                <td class="py-3 px-5 text-emerald-200">Normal logins and attendance still work; only suspicious requests are flagged</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: HOW IT WORKS & RULE PROFILES (Slides 13, 14, 15)      -->
+    <!-- ============================================================ -->
+    <section id="view-architecture" class="hidden space-y-6">
+      <!-- Architecture Diagram (Slide 15) -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-white">How QueryShield Works</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Two-path architecture separating real-time traffic inspection from asynchronous risk scoring &amp; admin monitoring</p>
+        </div>
+
+        <!-- Path 1: Request Path -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Request Path</span>
+            <span class="text-xs text-slate-400">Every visitor request is checked first</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-7 gap-2 items-center">
+            <!-- Box 1 -->
+            <div class="md:col-span-1.5 bg-slateDark border border-tealBorder rounded-xl p-4 h-full">
+              <div class="text-xs font-bold text-cyan-400 mb-1">Users</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Tutors, admins and anyone on the internet</p>
+            </div>
+            <div class="hidden md:flex justify-center text-cyan-400 font-bold text-lg">→</div>
+            <!-- Box 2 -->
+            <div class="md:col-span-2 bg-cyan-500/10 border border-cyan-500/40 rounded-xl p-4 h-full glow-cyan">
+              <div class="text-xs font-bold text-cyan-300 mb-1">ModSecurity + OWASP CRS</div>
+              <p class="text-xs text-slate-200 leading-relaxed">Inspects each HTTP request for SQL injection patterns</p>
+            </div>
+            <div class="hidden md:flex justify-center text-cyan-400 font-bold text-lg">→</div>
+            <!-- Box 3 -->
+            <div class="md:col-span-2 bg-slateDark border border-tealBorder rounded-xl p-4 h-full">
+              <div class="text-xs font-bold text-white mb-1">Tuition Portal &amp; MySQL DB</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Receives clean requests (malicious blocked in blocking mode) protecting student records &amp; parents' contacts</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Path 2: Monitoring Path -->
+        <div class="space-y-3 pt-4 border-t border-tealBorder">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Monitoring Path</span>
+            <span class="text-xs text-slate-400">What the owner or authorised admin sees</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div class="bg-slateDark border border-tealBorder rounded-xl p-4">
+              <div class="text-xs font-bold text-emerald-400 mb-1">1. Security Log</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Flagged requests are stored with personal data masked (PDPA 2010)</p>
+            </div>
+            <div class="bg-slateDark border border-tealBorder rounded-xl p-4">
+              <div class="text-xs font-bold text-emerald-400 mb-1">2. Python Risk Scoring</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Ranks each alert by severity, impact and frequency</p>
+            </div>
+            <div class="bg-slateDark border border-tealBorder rounded-xl p-4">
+              <div class="text-xs font-bold text-emerald-400 mb-1">3. Admin Dashboard</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Plain-language alerts, explanations &amp; parameterised fix advice</p>
+            </div>
+            <div class="bg-emerald-500/10 border border-emerald-500/40 rounded-xl p-4">
+              <div class="text-xs font-bold text-emerald-300 mb-1">4. Admin Decision</div>
+              <p class="text-xs text-slate-200 leading-relaxed">Switch to blocking, or mark a false positive and tune rules</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rule Strictness Profile Selector (Slides 13 & 14) -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-white">Rule Strictness Profile &amp; Trade-Offs</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Select a preset rule profile to visualise the trade-off between attack coverage and false positive risk</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Relaxed -->
+          <button onclick="selectRuleProfile('relaxed')" id="profile-relaxed" class="profile-card text-left p-4 rounded-xl bg-slateDark border border-tealBorder hover:border-cyan-500/50 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-white text-sm">Relaxed</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Paranoia Level 1</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Catches obvious SQLi patterns with minimal disruption. Good for initial detect-only rollout.</p>
+          </button>
+
+          <!-- Balanced -->
+          <button onclick="selectRuleProfile('balanced')" id="profile-balanced" class="profile-card text-left p-4 rounded-xl bg-cyan-500/10 border-2 border-cyan-400 transition cursor-pointer glow-cyan">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-white text-sm">Balanced</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Recommended</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">Optimal balance for small tuition centres—strong SQLi detection while keeping tutor attendance smooth.</p>
+          </button>
+
+          <!-- Strict -->
+          <button onclick="selectRuleProfile('strict')" id="profile-strict" class="profile-card text-left p-4 rounded-xl bg-slateDark border border-tealBorder hover:border-cyan-500/50 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-white text-sm">Strict</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300">Paranoia Level 3</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Catches heavily obfuscated payloads, but triggers more false positives on names with apostrophes (e.g. Dato' / Humaira').</p>
+          </button>
+        </div>
+
+        <!-- Trade-Off Meters -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slateDark rounded-xl p-5 border border-tealBorder">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-2">
+              <span class="text-slate-300">Attack Detection Coverage</span>
+              <span id="meter-coverage-val" class="text-emerald-400 font-mono">85%</span>
+            </div>
+            <div class="w-full h-3 bg-[#060b0f] rounded-full overflow-hidden border border-tealBorder">
+              <div id="meter-coverage-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300" style="width: 85%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-2">
+              <span class="text-slate-300">False Positive Risk</span>
+              <span id="meter-fp-val" class="text-amber-400 font-mono">20% (Low-Moderate)</span>
+            </div>
+            <div class="w-full h-3 bg-[#060b0f] rounded-full overflow-hidden border border-tealBorder">
+              <div id="meter-fp-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-300" style="width: 20%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER DISCLAIMER ==================== -->
+  <footer class="mt-auto border-t border-tealBorder bg-[#070e14]/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>Interactive Mock-up &amp; Lab Simulation — Not a live production product. Fictional data only. Logs mask personal data in line with PDPA 2010.</span>
+      <span class="font-mono text-cyan-400/80 shrink-0">CSA 34003 Penetration Testing</span>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ==================== APPLICATION STATE ====================
+    const state = {
+      protectionMode: 'detect', // 'detect' | 'blocking'
+      labMode: 'detect',        // 'off' | 'detect' | 'block'
+      portalEndpoint: 'login',  // 'login' | 'search'
+      riskFilter: 'All',
+      selectedAlertId: 1,
+      kpi: {
+        requestsToday: 1248,
+        flagged: 7,
+        wouldBlock: 3
+      },
+      alerts: [
+        {
+          id: 1,
+          time: '09:12',
+          endpoint: '/login',
+          pattern: 'SQL in username',
+          risk: 'High',
+          status: 'Would block',
+          isFalsePositive: false,
+          scoreText: 'Score: 92/100 — Severity: High | Impact: Database Auth | Frequency: 3x',
+          whatHappened: 'The login form received input that looks like SQL. In blocking mode this request would be stopped.',
+          maskedLog: `[09:12:04] ModSecurity CRS-942100 | POST /login | payload="admin' OR '1'='1" | student_name=[MASKED] | parent_phone=[MASKED]`,
+          fixAdvice: 'Use a parameterised query.',
+          fixCode: `cursor.execute(\n    "SELECT * FROM students WHERE id = %s",\n    (student_id,)\n)`
+        },
+        {
+          id: 2,
+          time: '09:40',
+          endpoint: '/students/search',
+          pattern: 'Odd characters',
+          risk: 'Medium',
+          status: 'Flagged',
+          isFalsePositive: false,
+          scoreText: 'Score: 64/100 — Severity: Medium | Impact: Record Read | Frequency: 1x',
+          whatHappened: 'The student search box received unusual SQL comment characters (-- or ;) that could be used to probe the database.',
+          maskedLog: `[09:40:18] ModSecurity CRS-942190 | GET /students/search?q=Aina';-- | student_name=[MASKED] | parent_phone=[MASKED]`,
+          fixAdvice: 'Bind search input as a parameterised LIKE query instead of concatenating strings.',
+          fixCode: `cursor.execute(\n    "SELECT id, name FROM students WHERE name LIKE %s",\n    (f"%{search_term}%",)\n)`
+        },
+        {
+          id: 3,
+          time: '10:05',
+          endpoint: '/attendance',
+          pattern: 'Unusual quote',
+          risk: 'Low',
+          status: 'Reviewed',
+          isFalsePositive: false,
+          scoreText: 'Score: 28/100 — Severity: Low | Impact: Attendance Form | Frequency: 1x',
+          whatHappened: 'A single apostrophe was detected in an attendance remark (likely a Malaysian student name such as Humaira\' or Dato\').',
+          maskedLog: `[10:05:42] ModSecurity CRS-942100 | POST /attendance | remark="Aisyatul Humaira' present" | student_name=[MASKED] | parent_phone=[MASKED]`,
+          fixAdvice: 'Use parameterised INSERT statements so legitimate apostrophes in names are stored safely.',
+          fixCode: `cursor.execute(\n    "INSERT INTO attendance (student_id, status, remark) VALUES (%s, %s, %s)",\n    (student_id, status, remark)\n)`
+        },
+        {
+          id: 4,
+          time: '10:31',
+          endpoint: '/login',
+          pattern: 'Repeated attempts',
+          risk: 'High',
+          status: 'Would block',
+          isFalsePositive: false,
+          scoreText: 'Score: 95/100 — Severity: High | Impact: Auth Bypass | Frequency: 6x',
+          whatHappened: 'Multiple automated SQL injection payloads were sent to the staff login endpoint within 2 minutes.',
+          maskedLog: `[10:31:11] ModSecurity CRS-942100 | POST /login | payload="' OR 1=1 --" | attempts=6 | student_name=[MASKED] | parent_phone=[MASKED]`,
+          fixAdvice: 'Use parameterised queries for authentication and add login rate limiting.',
+          fixCode: `cursor.execute(\n    "SELECT id, password_hash FROM staff WHERE username = %s",\n    (username,)\n)`
+        }
+      ]
+    };
+
+    // ==================== NAVIGATION TABS ====================
+    function switchTab(tabName) {
+      const views = {
+        dashboard: document.getElementById('view-dashboard'),
+        lab: document.getElementById('view-lab'),
+        architecture: document.getElementById('view-architecture')
+      };
+      const buttons = {
+        dashboard: document.getElementById('nav-tab-1'),
+        lab: document.getElementById('nav-tab-2'),
+        architecture: document.getElementById('nav-tab-3')
+      };
+
+      Object.keys(views).forEach(key => {
+        if (key === tabName) {
+          views[key].classList.remove('hidden');
+          buttons[key].classList.add('tab-active');
+          buttons[key].classList.remove('text-slate-400');
+        } else {
+          views[key].classList.add('hidden');
+          buttons[key].classList.remove('tab-active');
+          buttons[key].classList.add('text-slate-400');
+        }
+      });
+
+      if (tabName === 'dashboard') {
+        renderDashboard();
+      }
+    }
+
+    // ==================== MODE TOGGLING ====================
+    function toggleProtectionMode() {
+      state.protectionMode = state.protectionMode === 'detect' ? 'blocking' : 'detect';
+      // Sync Lab Mode if Lab isn't OFF
+      if (state.labMode !== 'off') {
+        state.labMode = state.protectionMode === 'blocking' ? 'block' : 'detect';
+        updateLabModeButtons();
+      }
+
+      // Update alert statuses between 'Would block' and 'Blocked'
+      state.alerts.forEach(a => {
+        if (!a.isFalsePositive) {
+          if (state.protectionMode === 'blocking' && a.status === 'Would block') {
+            a.status = 'Blocked';
+          } else if (state.protectionMode === 'detect' && a.status === 'Blocked') {
+            a.status = 'Would block';
+          }
+        }
+      });
+
+      syncModeUI();
+      renderDashboard();
+
+      if (state.protectionMode === 'blocking') {
+        showToast('Switched to Blocking Mode — High-risk SQLi requests are now stopped before reaching the portal.', 'success');
+      } else {
+        showToast('Switched to Detect-only Mode — Requests are logged and scored without blocking tutors.', 'info');
+      }
+    }
+
+    function syncModeUI() {
+      const isBlocking = state.protectionMode === 'blocking';
+
+      // Header pills (mobile & desktop)
+      document.querySelectorAll('.mode-pill-btn').forEach(btn => {
+        const dot = btn.querySelector('.mode-dot');
+        const txt = btn.querySelector('.mode-pill-text');
+        if (isBlocking) {
+          btn.className = btn.className.replace(/bg-amber-\S+|bg-cyan-\S+|text-amber-\S+|text-cyan-\S+|border-amber-\S+|border-cyan-\S+/g, '');
+          btn.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border-emerald-500/40');
+          dot.className = 'mode-dot w-2.5 h-2.5 rounded-full animate-dot bg-emerald-400';
+          txt.textContent = 'Mode: Blocking';
+        } else {
+          btn.className = btn.className.replace(/bg-emerald-\S+|text-emerald-\S+|border-emerald-\S+/g, '');
+          btn.classList.add('bg-cyan-500/15', 'text-cyan-300', 'border-cyan-500/40');
+          dot.className = 'mode-dot w-2.5 h-2.5 rounded-full animate-dot bg-amber-400';
+          txt.textContent = 'Mode: Detect-only';
+        }
+      });
+
+      // KPI 3 & KPI 4
+      document.getElementById('kpi-blocked-label').textContent = isBlocking ? 'Blocked requests' : 'Would be blocked';
+      document.getElementById('kpi-mode-value').textContent = isBlocking ? 'Blocking' : 'Detect-only';
+      document.getElementById('kpi-mode-value').className = isBlocking
+        ? 'text-2xl sm:text-3xl font-extrabold text-emerald-400 tracking-tight'
+        : 'text-2xl sm:text-3xl font-extrabold text-cyan-400 tracking-tight';
+      document.getElementById('kpi-mode-sub').textContent = isBlocking
+        ? 'Active SQLi prevention enabled'
+        : 'Safe tuning before blocking';
+
+      // Detail primary action button
+      const toggleBtn = document.getElementById('btn-toggle-blocking');
+      toggleBtn.textContent = isBlocking ? 'Switch to detect-only' : 'Switch to blocking';
+    }
+
+    // ==================== TAB 1: DASHBOARD RENDERING ====================
+    function setRiskFilter(filter) {
+      state.riskFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer';
+        } else {
+          btn.className = 'filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slateDark text-slate-400 hover:text-white border border-tealBorder cursor-pointer';
+        }
+      });
+      renderAlertsTable();
+    }
+
+    function renderDashboard() {
+      document.getElementById('kpi-requests').textContent = state.kpi.requestsToday.toLocaleString();
+      document.getElementById('kpi-flagged').textContent = state.kpi.flagged;
+      document.getElementById('kpi-blocked').textContent = state.kpi.wouldBlock;
+      document.getElementById('alerts-count-badge').textContent = state.alerts.length;
+      renderAlertsTable();
+      renderAlertDetail();
+    }
+
+    function renderAlertsTable() {
+      const tbody = document.getElementById('alerts-table-body');
+      tbody.innerHTML = '';
+
+      const filtered = state.alerts.filter(a => state.riskFilter === 'All' || a.risk === state.riskFilter);
+
+      filtered.forEach(alert => {
+        const tr = document.createElement('tr');
+        const isSelected = alert.id === state.selectedAlertId;
+        tr.className = `cursor-pointer transition hover:bg-cardHover ${isSelected ? 'row-selected' : ''} ${alert.isFalsePositive ? 'opacity-65' : ''}`;
+        tr.onclick = () => {
+          state.selectedAlertId = alert.id;
+          renderAlertsTable();
+          renderAlertDetail();
+        };
+
+        const riskBadgeClass = alert.risk === 'High'
+          ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
+          : alert.risk === 'Medium'
+            ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
+            : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+
+        const statusClass = alert.status === 'Blocked'
+          ? 'text-emerald-400 font-semibold'
+          : alert.status === 'Would block'
+            ? 'text-rose-300 font-semibold'
+            : alert.isFalsePositive
+              ? 'text-slate-400 italic'
+              : 'text-slate-300';
+
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-mono text-xs text-slate-300 whitespace-nowrap">${alert.time}</td>
+          <td class="py-3.5 px-3 font-mono text-xs text-cyan-300 whitespace-nowrap">${alert.endpoint}</td>
+          <td class="py-3.5 px-3 text-xs sm:text-sm text-slate-200">${alert.pattern}</td>
+          <td class="py-3.5 px-3">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${riskBadgeClass}">${alert.risk}</span>
+          </td>
+          <td class="py-3.5 px-4 text-xs text-right whitespace-nowrap ${statusClass}">${alert.status}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAlertDetail() {
+      const alert = state.alerts.find(a => a.id === state.selectedAlertId) || state.alerts[0];
+      if (!alert) return;
+
+      document.getElementById('detail-heading').textContent = `Alert detail: ${alert.endpoint}`;
+      document.getElementById('detail-score').textContent = alert.scoreText;
+      document.getElementById('detail-time').textContent = `${alert.time} MYT`;
+
+      const badge = document.getElementById('detail-risk-badge');
+      badge.textContent = alert.risk;
+      badge.className = alert.risk === 'High'
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30'
+        : alert.risk === 'Medium'
+          ? 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30'
+          : 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+
+      const modeBanner = document.getElementById('detail-mode-banner');
+      const modeText = document.getElementById('detail-mode-text');
+      if (state.protectionMode === 'blocking') {
+        modeBanner.className = 'rounded-xl p-3.5 text-xs sm:text-sm flex items-start gap-3 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200';
+        modeText.innerHTML = '<strong>Mode: Blocking</strong> — This request was stopped before reaching the portal.';
+      } else {
+        modeBanner.className = 'rounded-xl p-3.5 text-xs sm:text-sm flex items-start gap-3 border bg-cyan-500/10 border-cyan-500/30 text-cyan-200';
+        modeText.innerHTML = '<strong>Mode: Detect-only</strong> — In blocking mode this request would be stopped.';
+      }
+
+      document.getElementById('detail-what-happened').textContent = alert.whatHappened;
+      document.getElementById('detail-masked-log').textContent = alert.maskedLog;
+      document.getElementById('detail-fix-advice').textContent = alert.fixAdvice;
+      document.getElementById('detail-fix-code').textContent = alert.fixCode;
+    }
+
+    function markSelectedFalsePositive() {
+      const alert = state.alerts.find(a => a.id === state.selectedAlertId);
+      if (!alert) return;
+      alert.isFalsePositive = true;
+      alert.status = 'False Positive (Reviewed)';
+      renderDashboard();
+      showToast(`Alert on ${alert.endpoint} marked as False Positive — OWASP CRS rule exception tuned.`, 'info');
+    }
+
+    function reportWronglyBlocked() {
+      showToast('Feedback submitted: Wrongly blocked request logged for rule tuning & alert wording review.', 'info');
+    }
+
+    function copyFixCode() {
+      const code = document.getElementById('detail-fix-code').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = code;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Parameterised SQL fix copied to clipboard!', 'success');
+      } catch (err) {
+        showToast('Could not copy automatically — please select and copy the code.', 'info');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==================== TAB 2: LAB DEMO SIMULATOR ====================
+    function setLabMode(mode) {
+      state.labMode = mode;
+      if (mode === 'detect') {
+        state.protectionMode = 'detect';
+        syncModeUI();
+      } else if (mode === 'block') {
+        state.protectionMode = 'blocking';
+        syncModeUI();
+      }
+      updateLabModeButtons();
+    }
+
+    function updateLabModeButtons() {
+      const map = {
+        off: { el: document.getElementById('lab-mode-off'), active: 'bg-rose-500/20 text-rose-300 border-rose-500/40' },
+        detect: { el: document.getElementById('lab-mode-detect'), active: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' },
+        block: { el: document.getElementById('lab-mode-block'), active: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' }
+      };
+
+      Object.keys(map).forEach(k => {
+        const base = 'lab-mode-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer ';
+        map[k].el.className = base + (state.labMode === k ? map[k].active : 'border-transparent text-slate-400 hover:text-white');
+      });
+    }
+
+    function switchPortalEndpoint(ep) {
+      state.portalEndpoint = ep;
+      const loginForm = document.getElementById('portal-form-login');
+      const searchForm = document.getElementById('portal-form-search');
+      const tabLogin = document.getElementById('portal-tab-login');
+      const tabSearch = document.getElementById('portal-tab-search');
+      const urlBar = document.getElementById('lab-url-bar');
+
+      if (ep === 'login') {
+        loginForm.classList.remove('hidden');
+        searchForm.classList.add('hidden');
+        tabLogin.className = 'py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer';
+        tabSearch.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white border border-transparent cursor-pointer';
+        urlBar.textContent = 'https://lab.tuisyen-harapan.my/login';
+      } else {
+        loginForm.classList.add('hidden');
+        searchForm.classList.remove('hidden');
+        tabSearch.className = 'py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer';
+        tabLogin.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white border border-transparent cursor-pointer';
+        urlBar.textContent = 'https://lab.tuisyen-harapan.my/students/search';
+      }
+    }
+
+    function quickFill(preset) {
+      if (preset === 'normal-login') {
+        switchPortalEndpoint('login');
+        document.getElementById('lab-username').value = 'cikgu_aminah';
+        document.getElementById('lab-password').value = 'TutorPass2026';
+      } else if (preset === 'sqli-login') {
+        switchPortalEndpoint('login');
+        document.getElementById('lab-username').value = "admin' OR '1'='1";
+        document.getElementById('lab-password').value = 'anything';
+      } else if (preset === 'normal-search') {
+        switchPortalEndpoint('search');
+        document.getElementById('lab-search-query').value = 'Nurul Aina';
+      } else if (preset === 'sqli-search') {
+        switchPortalEndpoint('search');
+        document.getElementById('lab-search-query').value = "' UNION SELECT name, parent_phone FROM students --";
+      }
+    }
+
+    function isSuspiciousSQLi(input) {
+      const pattern = /('|--|;|union\s+select|or\s+'?1'?\s*=\s*'?1'?|drop\s+table)/i;
+      return pattern.test(input);
+    }
+
+    function sendLabTestRequest() {
+      const endpoint = state.portalEndpoint === 'login' ? '/login' : '/students/search';
+      const inputVal = state.portalEndpoint === 'login'
+        ? document.getElementById('lab-username').value.trim()
+        : document.getElementById('lab-search-query').value.trim();
+
+      const suspicious = isSuspiciousSQLi(inputVal);
+      const now = new Date();
+      const timeStr = now.toTimeString().slice(0, 5);
+
+      const s1 = document.getElementById('pipe-step-1');
+      const s2 = document.getElementById('pipe-step-2');
+      const s3 = document.getElementById('pipe-step-3');
+      const badge = document.getElementById('lab-result-badge');
+      const box = document.getElementById('lab-result-box');
+      const cta = document.getElementById('lab-dashboard-cta');
+
+      cta.classList.add('hidden');
+      state.kpi.requestsToday += 1;
+
+      // Reset pipeline styles
+      const baseStep = 'p-2.5 rounded-xl border transition ';
+      s1.className = baseStep + 'bg-cyan-500/15 border-cyan-500/40 text-cyan-200';
+
+      if (!suspicious) {
+        // Clean normal request
+        s2.className = baseStep + (state.labMode === 'off'
+          ? 'bg-slateDark border-tealBorder text-slate-500 opacity-60'
+          : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300');
+        s3.className = baseStep + 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
+
+        badge.textContent = 'HTTP 200 OK — Clean';
+        badge.className = 'text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+
+        box.className = 'rounded-xl p-5 bg-emerald-500/10 border border-emerald-500/30 text-sm text-emerald-100 space-y-2';
+        box.innerHTML = `
+          <div class="font-bold text-emerald-300 flex items-center gap-2">
+            <span>✓ Clean Request Verified</span>
+          </div>
+          <p class="text-xs leading-relaxed text-emerald-100/90">
+            Clean request (<code class="font-mono bg-black/30 px-1.5 py-0.5 rounded">${escapeHtml(inputVal || 'empty')}</code>) verified by ModSecurity + OWASP CRS → Forwarded to Tuition Portal. Normal tutor login &amp; attendance work smoothly!
+          </p>
+        `;
+        renderDashboard();
+        return;
+      }
+
+      // Suspicious SQLi pattern handling
+      if (state.labMode === 'off') {
+        s2.className = baseStep + 'bg-rose-500/10 border-rose-500/30 text-rose-400 line-through';
+        s3.className = baseStep + 'bg-rose-500/20 border-rose-500/50 text-rose-300';
+
+        badge.textContent = 'UNPROTECTED — EXPOSED';
+        badge.className = 'text-xs font-mono px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300';
+
+        box.className = 'rounded-xl p-5 bg-rose-500/10 border border-rose-500/40 text-sm text-rose-100 space-y-3';
+        box.innerHTML = `
+          <div class="font-bold text-rose-300">⚠ No WAF protection active!</div>
+          <p class="text-xs leading-relaxed">
+            Suspicious SQL pattern (<code class="font-mono bg-black/40 px-1.5 py-0.5 rounded text-rose-200">${escapeHtml(inputVal)}</code>) reached the MySQL database unnoticed. <strong>No alert generated.</strong>
+          </p>
+          <div class="bg-[#060b0f] border border-rose-500/30 rounded-lg p-3">
+            <div class="text-[11px] font-mono text-rose-400 mb-2">Simulated Exposed Fictional Lab Records:</div>
+            <table class="w-full text-xs font-mono text-slate-300">
+              <tr class="border-b border-tealBorder/50 text-slate-400"><th class="text-left pb-1">Student Name</th><th class="text-left pb-1">Parent Phone (Fictional)</th></tr>
+              <tr><td class="py-1">Ahmad Daniel</td><td>012-000-0101</td></tr>
+              <tr><td class="py-1">Siti Aisyah</td><td>012-000-0102</td></tr>
+              <tr><td class="py-1">Lim Wei Jie</td><td>012-000-0103</td></tr>
+            </table>
+          </div>
+        `;
+      } else if (state.labMode === 'detect') {
+        s2.className = baseStep + 'bg-amber-500/20 border-amber-500/50 text-amber-300';
+        s3.className = baseStep + 'bg-slateDark border-tealBorder text-slate-300';
+
+        badge.textContent = 'FLAGGED (Detect-only)';
+        badge.className = 'text-xs font-mono px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300';
+
+        box.className = 'rounded-xl p-5 bg-cyan-500/10 border border-cyan-500/40 text-sm text-cyan-100 space-y-2.5';
+        box.innerHTML = `
+          <div class="font-bold text-amber-300">⚡ ModSecurity + OWASP CRS Flagged Suspicious SQL Pattern</div>
+          <p class="text-xs leading-relaxed">
+            Personal data masked (PDPA 2010), scored by Python Risk Engine (<strong>Score: 94/100</strong>), and pushed to the Admin Dashboard. <em>(Would be blocked in blocking mode.)</em>
+          </p>
+          <div class="bg-[#060b0f] border border-tealBorder rounded-lg p-2.5 font-mono text-[11px] text-cyan-300 overflow-x-auto">
+            [${timeStr}:09] CRS-942100 | ${endpoint} | payload="${escapeHtml(inputVal)}" | student_name=[MASKED] | parent_phone=[MASKED]
+          </div>
+        `;
+
+        pushLabAlertToDashboard(timeStr, endpoint, inputVal, 'Would block');
+        cta.classList.remove('hidden');
+      } else {
+        // Blocking mode
+        s2.className = baseStep + 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300';
+        s3.className = baseStep + 'bg-slateDark border-tealBorder text-slate-500 opacity-60';
+
+        badge.textContent = 'HTTP 403 FORBIDDEN — BLOCKED';
+        badge.className = 'text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300';
+
+        box.className = 'rounded-xl p-5 bg-emerald-500/10 border border-emerald-500/40 text-sm text-emerald-100 space-y-2.5';
+        box.innerHTML = `
+          <div class="font-bold text-emerald-300">🛡 HTTP 403 Forbidden — Request BLOCKED by QueryShield</div>
+          <p class="text-xs leading-relaxed">
+            Malicious SQLi pattern was stopped at the ModSecurity + OWASP CRS layer <strong>before reaching the Tuition Portal &amp; MySQL Database</strong>. Student records remain safe.
+          </p>
+          <div class="bg-[#060b0f] border border-emerald-500/30 rounded-lg p-2.5 font-mono text-[11px] text-emerald-300 overflow-x-auto">
+            [${timeStr}:15] BLOCKED CRS-942100 | ${endpoint} | payload="${escapeHtml(inputVal)}" | student_name=[MASKED] | parent_phone=[MASKED]
+          </div>
+        `;
+
+        pushLabAlertToDashboard(timeStr, endpoint, inputVal, 'Blocked');
+        cta.classList.remove('hidden');
+      }
+    }
+
+    function pushLabAlertToDashboard(timeStr, endpoint, payload, status) {
+      const newId = Date.now();
+      state.kpi.flagged += 1;
+      state.kpi.wouldBlock += 1;
+
+      state.alerts.unshift({
+        id: newId,
+        time: timeStr,
+        endpoint: endpoint,
+        pattern: endpoint === '/login' ? 'SQL in username (Lab)' : 'UNION SELECT (Lab)',
+        risk: 'High',
+        status: status,
+        isFalsePositive: false,
+        scoreText: 'Score: 94/100 — Severity: High | Impact: Database Exposure | Frequency: Live Lab',
+        whatHappened: `The ${endpoint} form received a suspicious SQLi test pattern ("${payload}").`,
+        maskedLog: `[${timeStr}:12] ModSecurity CRS-942100 | ${endpoint} | payload="${payload}" | student_name=[MASKED] | parent_phone=[MASKED]`,
+        fixAdvice: 'Use a parameterised query so user input is never executed as SQL.',
+        fixCode: endpoint === '/login'
+          ? `cursor.execute(\n    "SELECT * FROM students WHERE id = %s",\n    (student_id,)\n)`
+          : `cursor.execute(\n    "SELECT id, name FROM students WHERE name LIKE %s",\n    (f"%{search_term}%",)\n)`
+      });
+
+      state.selectedAlertId = newId;
+      renderDashboard();
+    }
+
+    // ==================== TAB 3: RULE PROFILES ====================
+    function selectRuleProfile(profile) {
+      const profiles = {
+        relaxed: { coverage: 65, fp: 8, fpLabel: '8% (Very Low)' },
+        balanced: { coverage: 85, fp: 20, fpLabel: '20% (Low-Moderate)' },
+        strict: { coverage: 96, fp: 55, fpLabel: '55% (High — may block names with quotes)' }
+      };
+
+      ['relaxed', 'balanced', 'strict'].forEach(p => {
+        const el = document.getElementById(`profile-${p}`);
+        if (p === profile) {
+          el.className = 'profile-card text-left p-4 rounded-xl bg-cyan-500/10 border-2 border-cyan-400 transition cursor-pointer glow-cyan';
+        } else {
+          el.className = 'profile-card text-left p-4 rounded-xl bg-slateDark border border-tealBorder hover:border-cyan-500/50 transition cursor-pointer';
+        }
+      });
+
+      const data = profiles[profile];
+      document.getElementById('meter-coverage-val').textContent = `${data.coverage}%`;
+      document.getElementById('meter-coverage-bar').style.width = `${data.coverage}%`;
+      document.getElementById('meter-fp-val').textContent = data.fpLabel;
+      document.getElementById('meter-fp-bar').style.width = `${data.fp}%`;
+    }
+
+    // ==================== UTILITIES ====================
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200'
+        : 'bg-slateDark/95 border-cyan-500/50 text-cyan-100';
+
+      toast.className = `toast-enter pointer-events-auto rounded-xl px-4 py-3 text-xs font-medium border shadow-2xl ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // ==================== INITIALISE ====================
+    window.onload = function () {
+      syncModeUI();
+      renderDashboard();
+    };
+  </script>
+</body>
+</html>
