@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Skills | Creative Portfolio</title>
+    <title>My Skills | Nadiatul Akma</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,11 +16,83 @@
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/skills.css">
+    <style>
+    /* Career-related assessment — scoped to the new sections */
+    .career-skills {
+        --career-olive: #505b3b;
+        --career-maroon: #713446;
+        --career-line: rgba(80, 91, 59, .28);
+        margin-top: 1.5rem;
+    }
+    .career-skills-intro { max-width: 800px; line-height: 1.8; margin: 0 0 1.7rem; }
+    .career-skills-kicker {
+        font-family: 'DM Mono', monospace;
+        font-size: .72rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        margin: 0 0 .85rem;
+    }
+    .transfer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+    .transfer-card {
+        border: 1px solid var(--career-line);
+        padding: clamp(1.2rem, 3vw, 2rem);
+        background: rgba(128,128,128,.035);
+        display: flex;
+        flex-direction: column;
+        gap: .8rem;
+        min-width: 0;
+    }
+    .transfer-card > i { font-size: 1.6rem; color: inherit; }
+    .transfer-card h3 { font-family: 'Manrope', sans-serif; font-size: 1.2rem; line-height: 1.3; margin: 0; }
+    .transfer-card p { font-size: .95rem; line-height: 1.8; margin: 0; }
+    .career-skills a { text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+    .transfer-card a { margin-top: auto; padding-top: .5rem; font: 500 .72rem/1.6 'DM Mono', monospace; }
+    .gap-legend { display: grid; grid-template-columns: max-content 1fr; gap: .65rem .8rem; align-items: center; margin: 0 0 1.5rem; font-size: .85rem; }
+    .gap-tag {
+        display: inline-flex; justify-content: center; align-items: center;
+        padding: .3rem .65rem; border-radius: 30px;
+        font: 500 .69rem/1.25 'DM Mono', monospace;
+        white-space: nowrap; width: max-content;
+        text-transform: uppercase; letter-spacing: .03em;
+    }
+    .gap-minor { background: #dce4c7; color: #344326; }
+    .gap-moderate { background: #efdfbd; color: #624716; }
+    .gap-major { background: #f1d9df; color: #713446; }
+    .gap-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--career-line); }
+    .gap-table-wrap:focus-visible { outline: 2px solid var(--career-maroon); outline-offset: 3px; }
+    .gap-table { border-collapse: collapse; width: 100%; min-width: 810px; table-layout: fixed; font-size: .84rem; line-height: 1.65; }
+    .gap-table caption { text-align: left; padding: .85rem 1rem; font-size: .78rem; }
+    .gap-table thead { background: var(--career-olive); color: #f5f2e9; }
+    .gap-table th, .gap-table td { padding: .9rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--career-line); overflow-wrap: anywhere; }
+    .gap-table thead th { font: 500 .72rem/1.4 'DM Mono', monospace; text-transform: uppercase; }
+    .gap-table thead th:nth-child(1) { width: 19%; }
+    .gap-table thead th:nth-child(2) { width: 25%; }
+    .gap-table thead th:nth-child(3) { width: 22%; }
+    .gap-table thead th:nth-child(4) { width: 12%; }
+    .gap-table thead th:nth-child(5) { width: 22%; }
+    .gap-table tbody th { font-weight: 800; }
+    .gap-table tbody tr:nth-child(even) { background: rgba(128,128,128,.045); }
+    .gap-table tbody tr:last-child > * { border-bottom: 0; }
+    .gap-priority {
+        margin-top: 2rem; padding: clamp(1.3rem, 4vw, 2.5rem);
+        background: var(--career-maroon); color: #f5f2e9;
+        display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.8rem; align-items: start;
+    }
+    .gap-priority h3 { font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.15; margin: 0; letter-spacing: -.04em; }
+    .gap-priority p { font-size: .95rem; line-height: 1.8; }
+    .gap-priority p:last-child { margin-bottom: 0; }
+    .assessment-source { margin: 1.3rem 0 0; font-size: .8rem; line-height: 1.7; opacity: .9; }
+    @media (max-width: 720px) {
+        .transfer-grid, .gap-priority { grid-template-columns: 1fr; }
+        .gap-table { min-width: 760px; }
+    }
+    </style>
 </head>
 
 <body>
 
 <header class="site-header">
+
     <a class="logo" href="index.html">
         <span></span>PORTFOLIO
     </a>
@@ -32,12 +103,15 @@
     </button>
 
     <nav class="main-nav">
-        <a href="index.html#work">HOME</a>
+        <a href="index.html">HOME</a>
         <a href="about.html">ABOUT</a>
+        <a href="career.html">CAREER</a>
         <a href="services.html">SKILLS</a>
         <a href="projects.html">PROJECTS</a>
+        <a href="development.html">DEVELOPMENT</a>
         <a href="contact.html" class="nav-contact">LET'S TALK ↗</a>
     </nav>
+
 </header>
 
 <main class="skills-page">
@@ -51,10 +125,10 @@
         </h1>
 
         <p class="skills-description reveal">
-            A combination of programming, creative software,
-            productivity tools and cybersecurity knowledge
-            that helps me create meaningful digital experiences.
+            My technical, creative and transferable skills, together with an honest assessment of my current readiness for a career as a Network Security Engineer.
         </p>
+        <p class="career-skills-kicker reveal">Skill percentages are self-assessments, not formal certification results.</p>
+        <p class="career-skills-kicker reveal"><a href="#transferable-skills">Transferable skills ↓</a> &nbsp; <a href="#competency-gaps">Competency gaps ↓</a></p>
     </section>
 
 
@@ -296,6 +370,178 @@
                 </div>
             </article>
 
+        </div>
+    </section>
+
+    <!-- 05 TRANSFERABLE SKILLS -->
+    <section class="skills-category" id="transferable-skills">
+        <div class="skills-category-heading">
+            <span class="category-number">05</span>
+            <h2>Transferable Skills</h2>
+            <span class="category-line"></span>
+        </div>
+
+        <div class="career-skills">
+            <p class="career-skills-intro">
+                My academic projects, leadership roles and professional experiences have helped me
+                develop strengths that are relevant to my selected career as a
+                <strong>Network Security Engineer</strong>.
+            </p>
+
+            <div class="transfer-grid">
+                <article class="transfer-card">
+                    <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                    <h3>Analytical &amp; Critical Thinking</h3>
+                    <p>My MANET simulation research involves comparing network mobility models and interpreting network behaviour. These analytical skills are transferable to troubleshooting network performance and investigating security anomalies.</p>
+                    <a href="projects.html">Evidence: Node Mobility Control ↗</a>
+                </article>
+                <article class="transfer-card">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    <h3>Programming &amp; Problem-Solving</h3>
+                    <p>My programming background and CyberLens project help me approach technical problems systematically. I can build on this foundation to develop security scripts and automate repetitive network administration tasks.</p>
+                    <a href="projects.html">Evidence: CyberLens ↗</a>
+                </article>
+                <article class="transfer-card">
+                    <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                    <h3>Leadership &amp; Teamwork</h3>
+                    <p>My experience as Secretary-General of PMFIK and as a university programme committee member has strengthened my ability to coordinate responsibilities and collaborate with others. These skills are useful when working with IT teams during security projects and incident response.</p>
+                    <a href="about.html#experience">Evidence: Leadership experience ↗</a>
+                </article>
+                <article class="transfer-card">
+                    <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                    <h3>Communication &amp; Documentation</h3>
+                    <p>Preparing official documents, handling correspondence and volunteering as a facilitator have developed my communication skills. My creative design experience also supports the clear presentation of network diagrams, security findings and awareness materials.</p>
+                    <a href="about.html#experience">Evidence: Leadership and volunteering ↗</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 COMPETENCY GAP ANALYSIS -->
+    <section class="skills-category" id="competency-gaps">
+        <div class="skills-category-heading">
+            <span class="category-number">06</span>
+            <h2>Competency Gap Analysis</h2>
+            <span class="category-line"></span>
+        </div>
+
+        <div class="career-skills">
+            <p class="career-skills-kicker">Selected career / <a href="career.html">Network Security Engineer</a></p>
+            <p class="career-skills-intro">
+                I compared my current technical and transferable skills with the requirements of a Network
+                Security Engineer. The percentages above are my own skill estimates, not formal proficiency
+                test results. The assessment below distinguishes existing strengths from areas where I need
+                further practical experience or evidence.
+            </p>
+
+            <div class="gap-legend" aria-label="Competency gap categories">
+                <span class="gap-tag gap-minor">Minor</span><span>Transferable foundation; needs role-specific application.</span>
+                <span class="gap-tag gap-moderate">Moderate</span><span>Existing knowledge; needs more independent practice.</span>
+                <span class="gap-tag gap-major">Major</span><span>Limited demonstrated capability or practical evidence.</span>
+            </div>
+
+            <div class="gap-table-wrap" tabindex="0" role="region" aria-label="Competency gap analysis table">
+                <table class="gap-table">
+                    <caption>Comparison of my current capabilities against network security engineering requirements</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Career Requirement</th>
+                            <th scope="col">My Current Capability</th>
+                            <th scope="col">Supporting Evidence</th>
+                            <th scope="col">Gap</th>
+                            <th scope="col">Improvement Needed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Networking and network troubleshooting</th>
+                            <td>Academic foundation in network communication and simulation; limited documented enterprise troubleshooting.</td>
+                            <td><a href="projects.html">Node Mobility Control research</a> (MANET, OMNeT++ and INET)</td>
+                            <td><span class="gap-tag gap-moderate">Moderate</span></td>
+                            <td>Complete routing, switching, VLAN and troubleshooting labs. Document network diagrams and test results.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Network traffic and packet analysis</th>
+                            <td>80% self-rating; confident in the fundamentals but advanced traffic investigations need more practice.</td>
+                            <td>Self-assessment above; network research is related evidence. A dedicated packet-analysis report is still needed.</td>
+                            <td><span class="gap-tag gap-moderate">Moderate</span></td>
+                            <td>Analyse three lab packet captures in Wireshark, identify unusual patterns and write investigation summaries.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Firewall configuration, segmentation and access control</th>
+                            <td>75% self-rating; familiar with core concepts, but independent deployment is not yet demonstrated in this portfolio.</td>
+                            <td>Existing cybersecurity skill assessment; dedicated configuration evidence is not yet included.</td>
+                            <td><span class="gap-tag gap-major">Major</span></td>
+                            <td>Build an isolated segmented lab, configure firewall rules and access controls, and verify permitted and blocked traffic.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Security scripting and automation</th>
+                            <td>Python (78%), PHP (80%) and Java (70%) self-ratings; programming foundation that needs security-focused application.</td>
+                            <td><a href="projects.html">CyberLens</a> — web-based steganalysis project using Python and Flask.</td>
+                            <td><span class="gap-tag gap-moderate">Moderate</span></td>
+                            <td>Create Python scripts to summarise sample security logs and automate routine checks; publish documented examples.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Vulnerability assessment and remediation</th>
+                            <td>78% self-rating; practical exposure to web security assessment, with further network-focused practice needed.</td>
+                            <td><a href="projects.html">QueryShield</a> — controlled security lab using Kali Linux, DVWA and Burp Suite.</td>
+                            <td><span class="gap-tag gap-moderate">Moderate</span></td>
+                            <td>Conduct authorised assessments in an isolated lab, prioritise findings, recommend fixes and verify remediation.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Threat detection, logging and incident response</th>
+                            <td>72% self-rating; foundational knowledge, with no completed incident-response report demonstrated here.</td>
+                            <td><a href="projects.html">CyberLens</a> is related threat-detection evidence; a separate incident-response exercise is needed.</td>
+                            <td><span class="gap-tag gap-major">Major</span></td>
+                            <td>Practise analysing simulated security logs, triaging alerts and documenting an incident from detection to recovery.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Cloud security and Zero Trust</th>
+                            <td>Not yet assessed through a documented practical project.</td>
+                            <td>No dedicated cloud or Zero Trust lab evidence is currently shown.</td>
+                            <td><span class="gap-tag gap-major">Major</span></td>
+                            <td>Study cloud networking, identity and access management, least privilege and secure network design; complete an introductory lab.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Analytical thinking and problem-solving</th>
+                            <td>Demonstrated through academic research and technical project work.</td>
+                            <td><a href="projects.html">MANET mobility research and CyberLens</a></td>
+                            <td><span class="gap-tag gap-minor">Minor</span></td>
+                            <td>Apply analytical skills to network security scenarios and document the reasoning behind troubleshooting decisions.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Teamwork and project coordination</th>
+                            <td>Demonstrated through student leadership and university programme involvement.</td>
+                            <td><a href="about.html#experience">Secretary-General of PMFIK and committee experience</a></td>
+                            <td><span class="gap-tag gap-minor">Minor</span></td>
+                            <td>Apply these strengths in a collaborative security lab, including task allocation and incident escalation.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Professional communication and security documentation</th>
+                            <td>Experience with official documentation, facilitation and visual communication.</td>
+                            <td><a href="about.html#experience">Leadership and facilitator experience</a>; <a href="projects.html">creative design portfolio</a></td>
+                            <td><span class="gap-tag gap-minor">Minor</span></td>
+                            <td>Practise writing technical security reports with network diagrams, findings, recommendations and executive summaries.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <aside class="gap-priority">
+                <div>
+                    <p class="career-skills-kicker">My priority gap</p>
+                    <h3>Practical Network Security Implementation</h3>
+                </div>
+                <div>
+                    <p>My main priority is to turn my existing networking and cybersecurity knowledge into independently demonstrated skills. Firewall configuration, segmentation and access control are particularly important because they are central to my selected career. I also need to strengthen incident-response practice and build a foundation in cloud security.</p>
+                    <p><strong>First action:</strong> Build and document a segmented network security lab with firewall policies, test cases and verification results. This will provide measurable evidence of my progress.</p>
+                </div>
+            </aside>
+
+            <p class="assessment-source">
+                Career requirements are informed by my <a href="career.html#exploration">career exploration</a>
+                and the <a href="https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html" target="_blank" rel="noopener noreferrer">Cisco CCNA networking and security skill domains</a>. Personal evidence is linked to my own portfolio.
+            </p>
         </div>
     </section>
 
